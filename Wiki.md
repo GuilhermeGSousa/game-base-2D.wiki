@@ -65,5 +65,32 @@ Here is how you can make you own post-processing effect:
 Post-processing effects are applied from the top to the bottom of the tree. The first post-processing effect will be drawn first on the screen:
 ![image](https://user-images.githubusercontent.com/13313321/235434009-3b6cf720-5512-4581-9d8f-7d08ad44e070.png)
  
+# Game Systems
+
+## Save Manager
+⚠️ This system is still being improved!
+
+## Scene Transition Manager
+TODO
+
+### Scene Transitions
+TODO
+
+## Audio Manager
+TODO
+
+# Gameplay & Game Feel
+
+## Movement
+TODO
+
+## Interactions
+TODO
+
+## Hit/Hurt boxes
+TODO
+
+## Effect
 
 # Game Events
+TODO
