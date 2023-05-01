@@ -31,7 +31,7 @@ This should automatically confine the current camera once the player enter the a
 There are several ways to implement a minimap. This one uses a subviewport to render specific culling layers of the game world onto a texture. Here is how the setup on `res://scenes/samples/platformer_sample.tscn` works:
 - The minimap subviewport contains a camera that renders the "Minimap" culling layer only. This camera has a script to always be centered on the current `CameraArea`. You can implement you own behavior to move this camera (like using a `CameraTargeter` instead), just keep in mind that the minimap will only display what this camera can see.
 
-![image](https://user-images.githubusercontent.com/13313321/235438852-3098a685-b42e-4f89-b351-3a3d26922198.png)
+![image](https://user-images.githubusercontent.com/13313321/235439721-6a00b0d4-908a-419a-9f2e-2a493bc9e34a.png)
 
 - Once that is setup, you can easily get the contents of your minimap viewport by using a `ViewportTexture`. Here that can be found on the `minimap` control node:
 
