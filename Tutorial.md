@@ -15,12 +15,37 @@ Its usually best to have the camera be simply parented to the world node, and le
 By giving it a reference to the camera and a list of `Node2D` to follow, the camera will move and adjust its zoom values to try to always have all of its targets in camera.
 
 ## Camera Shake
-pass
+Shaking the camera is a great way of giving the player feedback. The `CameraShaker` node applies random noise to a `Camera2D` offset and rotation. Simply call its `add_trauma` method every time an even is triggered that requires camera shake. The trauma amount will then be accumulated and decayed over time. This node does not affect the camera position and can be used in conjunction with `CameraTargeter`.
 
 ## Camera Areas
+Sometime, we want cameras to stay within certain limits in one place, and within other limits in another. That's where `CameraArea` come in, this node will confine the camera to only show the contents of an area (when possible) once the player enters that area. You can set this up quite easily by:
+1. Adding a `res://scenes/common/camera/camera_area.tscn` to your scene.
+2. Adding a collision shape to that area. The shape should be a `RectangleShape2D` named `CollisionShape2D`.
+
+![image](https://user-images.githubusercontent.com/13313321/235437751-29a0315f-c508-4f07-b521-3c963b2a6509.png)
+
+This should automatically confine the current camera once the player enter the area. Note that game events are assigned to the `Area Enter` and `Area Exit` fields. You can use these to add custom behavior when a player enters/leaves an area (such as updating the minimap)
+
 
 ## Minimap
-pass
+There are several ways to implement a minimap. This one uses a subviewport to render specific culling layers of the game world onto a texture. Here is how the setup on `res://scenes/samples/platformer_sample.tscn` works:
+- The minimap subviewport contains a camera that renders the "Minimap" culling layer only. This camera has a script to always be centered on the current `CameraArea`. You can implement you own behavior to move this camera (like using a `CameraTargeter` instead), just keep in mind that the minimap will only display what this camera can see.
+
+![image](https://user-images.githubusercontent.com/13313321/235438852-3098a685-b42e-4f89-b351-3a3d26922198.png)
+
+- Once that is setup, you can easily get the contents of your minimap viewport by using a `ViewportTexture`. Here that can be found on the `minimap` control node:
+
+![image](https://user-images.githubusercontent.com/13313321/235439038-389b151b-bbee-45da-984c-82e0cc294ed5.png)
+![image](https://user-images.githubusercontent.com/13313321/235439059-8e9054f3-3d5c-4c5f-a286-5b002ad750fb.png)
+
+- Since we only want to show the tilemap on the minimap, we add it to the "Minimap" culling layer. If you want anything else to show up on the minimap just add it to this layer as well!
+
+![image](https://user-images.githubusercontent.com/13313321/235439224-a1119c28-aea3-4b9a-a006-973547bcd99f.png)
+
+- This alone already give you a minimap that shows exactly what is rendered on screen. However we often want stylized and low detail renders on our minimap. In this case the `minimap_texture` node is also using a simple shader that draws the background as a color and the tileset as another.
+
+![image](https://user-images.githubusercontent.com/13313321/235439562-98bcbfb2-b479-438b-9218-db548d01d206.png)
+
 
 # Post-Processing
 The system used here is pretty straight forward, a series of `ColorRect` nodes using `Full Rect` as anchor presets are added to the screen to create different post-processing effects. Then a material using a post-processing shader is added to that `ColorRect` node to create different types of effects.
@@ -41,4 +66,4 @@ Post-processing effects are applied from the top to the bottom of the tree. The 
 ![image](https://user-images.githubusercontent.com/13313321/235434009-3b6cf720-5512-4581-9d8f-7d08ad44e070.png)
  
 
-# C
+# Game Events
