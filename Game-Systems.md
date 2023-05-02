@@ -47,7 +47,7 @@ SaveManager.load_game()
 
 This will first transition the the scene specified in the save file, and then load all the saved data for nodes in the "Saveable" group.
 
-### Loading Scene Transition
+### Changing Load Scene Transition
 On loading the game, a scene change is triggered using a specific transition. Should you want to change that transition, you can do that by editing the save manager scene here: `res://scenes/preloads/save_manager.tscn`
 
 
