@@ -13,7 +13,7 @@ The URL to your game should therefore look something like:
 ![image](https://github.com/user-attachments/assets/e346dd60-eff0-4a19-aeb7-8726a32d60cf)
 You'll need to use butler to authenticate to itch.io and generate an API key. [This page explains how you can do that].
 
-With these setup, you should be able to publish your game by going to `Actions->CI->Run Workflow`. By default, this won't run on every commit you do, but you can change [publish.yml](https://github.com/GuilhermeGSousa/game-base-2D/blob/master/.github/workflows/publish.yml) to have it do what you want!
+With these setup, you should be able to publish a *web build* of your game by going to `Actions->CI->Run Workflow`. By default, this won't run on every commit you do, but you can change [publish.yml](https://github.com/GuilhermeGSousa/game-base-2D/blob/master/.github/workflows/publish.yml) to have it do what you want!
 
 ## Making changes to the workflow
 TODO
